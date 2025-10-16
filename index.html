@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemEdu+ | Innovative Chemistry Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c6fbb;
+            --secondary: #ff6b35;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #1e5a9e;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e05a2b;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c6fbb 0%, #4a90e2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .hero-buttons .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .hero-buttons .btn:hover {
+            background-color: #f0f0f0;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            font-size: 2.5rem;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .feature-content {
+            padding: 25px;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Periodic Table Preview */
+        .periodic-preview {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .periodic-table {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            gap: 5px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+        
+        .element {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            padding: 10px 5px;
+            text-align: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .element:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .element.symbol {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .alkali-metal { background-color: #ff9999; }
+        .alkaline-earth { background-color: #ffcc99; }
+        .transition-metal { background-color: #ffff99; }
+        .basic-metal { background-color: #99ff99; }
+        .semimetal { background-color: #99ffff; }
+        .nonmetal { background-color: #9999ff; }
+        .halogen { background-color: #ff99ff; }
+        .noble-gas { background-color: #cc99ff; }
+        .lanthanide { background-color: #ffccff; }
+        .actinide { background-color: #ccccff; }
+        
+        /* Virtual Lab Preview */
+        .lab-preview {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lab-equipment {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        
+        .equipment {
+            text-align: center;
+        }
+        
+        .equipment-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .lab-action {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        /* Learning Path Section */
+        .learning-path {
+            background-color: white;
+            padding: 80px 0;
+        }
+        
+        .path-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .path-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+            
+            .periodic-table {
+                grid-template-columns: repeat(9, 1fr);
+            }
+            
+            .path-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .path-steps::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <span class="logo-icon">⚗️</span>
+                    <h1>ChemEdu+</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Interactive Table</a></li>
+                    <li><a href="#">Virtual Lab</a></li>
+                    <li><a href="#">Molecule Viewer</a></li>
+                    <li><a href="#">Learning Path</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+                <div>
+                    <a href="#" class="btn">Login / Register</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Explore the Fascinating World of Chemistry</h2>
+            <p>ChemEdu+ is an innovative chemistry education platform for secondary schools, making chemistry learning more engaging and interactive through advanced tools and virtual experiments.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn">Start Exploring</a>
+                <a href="#" class="btn btn-secondary">Teacher Resources</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Core Learning Tools</h2>
+                <p>We provide a range of innovative teaching and learning tools to help students better understand and master chemistry concepts</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Interactive Periodic Table Card -->
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <div class="feature-content">
+                        <h3>Interactive Periodic Table</h3>
+                        <p>Click on any element to view detailed information including atomic structure, physical properties, and common compounds. Understand element characteristics through 3D visualization.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Explore Table</a>
+                    </div>
+                </div>
+                
+                <!-- Virtual Lab Card -->
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <div class="feature-content">
+                        <h3>Virtual Chemistry Lab</h3>
+                        <p>Conduct chemistry experiments in a safe virtual environment without worrying about hazards or material waste. Step-by-step guidance ensures effective learning.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Enter Lab</a>
+                    </div>
+                </div>
+                
+                <!-- Molecule Viewer Card -->
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-content">
+                        <h3>3D Molecule Structure Viewer</h3>
+                        <p>Rotate, zoom molecular models, measure bond lengths and angles, visualize molecular orbitals. Deepen understanding of molecular structure and chemical bonds.</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">View Molecules</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Periodic Table Preview -->
+            <div class="periodic-preview">
+                <h3 style="text-align: center; margin-bottom: 20px;">Interactive Periodic Table Example</h3>
+                <div class="periodic-table">
+                    <!-- Simplified display of some elements -->
+                    <div class="element alkali-metal"><div class="symbol">H</div><div>1</div></div>
+                    <div class="element"></div><div class="element"></div><div class="element"></div>
+                    <div class="element alkali-metal"><div class="symbol">Li</div><div>3</div></div>
+                    <div class="element alkaline-earth"><div class="symbol">Be</div><div>4</div></div>
+                    <div class="element transition-metal"><div class="symbol">Fe</div><div>26</div></div>
+                    <div class="element halogen"><div class="symbol">Cl</div><div>17</div></div>
+                    <div class="element noble-gas"><div class="symbol">Ne</div><div>10</div></div>
+                    <!-- More elements would be here in the full version -->
+                </div>
+                <p style="text-align: center; margin-top: 15px;">Click on any element to view detailed information, 3D atomic structure, and chemical properties</p>
+            </div>
+            
+            <!-- Virtual Lab Preview -->
+            <div class="lab-preview">
+                <h3 style="text-align: center; margin-bottom: 20px;">Virtual Lab Example - Acid-Base Neutralization</h3>
+                <div class="lab-equipment">
+                    <div class="equipment">
+                        <div class="equipment-icon">🧪</div>
+                        <div>Beaker</div>
+                    </div>
+                    <div class="equipment">
+                        <div class="equipment-icon">💧</div>
+                        <div>Hydrochloric Acid</div>
+                    </div>
+                    <div class="equipment">
+                        <div class="equipment-icon">🧴</div>
+                        <div>Sodium Hydroxide</div>
+                    </div>
+                    <div class="equipment">
+                        <div class="equipment-icon">🎚️</div>
+                        <div>pH Paper</div>
+                    </div>
+                </div>
+                <div class="lab-action">
+                    <a href="#" class="btn btn-secondary">Start Experiment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="learning-path">
+        <div class="container">
+            <div class="section-title">
+                <h2>Personalized Learning Path</h2>
+                <p>Our adaptive learning system creates customized study plans based on your knowledge level and learning goals</p>
+            </div>
+            
+            <div class="path-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Assessment</h3>
+                    <p>Take our diagnostic test to evaluate your current chemistry knowledge</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Custom Plan</h3>
+                    <p>Receive a personalized learning path tailored to your needs</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Learn & Practice</h3>
+                    <p>Engage with interactive content and practice exercises</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your improvement with detailed analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Educators & Students Say</h2>
+                <p>Discover how ChemEdu+ is transforming chemistry education</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "ChemEdu+ has revolutionized how I teach chemistry. The virtual lab allows students to experiment safely, and the 3D molecule viewer helps them visualize complex concepts."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SD</div>
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <p>Chemistry Teacher, Lincoln High School</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I used to struggle with understanding molecular structures, but the 3D viewer on ChemEdu+ made everything click. Now chemistry is my favorite subject!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div>
+                            <h4>Michael Rodriguez</h4>
+                            <p>Grade 11 Student</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The personalized learning path helped me identify my weak areas and focus on them. My test scores improved by 30% after using ChemEdu+ for two months."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EC</div>
+                        <div>
+                            <h4>Emily Chen</h4>
+                            <p>Grade 12 Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ChemEdu+</h3>
+                    <p>An innovative chemistry education platform making chemistry learning more engaging and effective.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Learning Tools</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Interactive Periodic Table</a></li>
+                        <li><a href="#">Virtual Laboratory</a></li>
+                        <li><a href="#">Molecule Viewer</a></li>
+                        <li><a href="#">Learning Path</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Video Lessons</a></li>
+                        <li><a href="#">Practice Questions</a></li>
+                        <li><a href="#">Lab Manuals</a></li>
+                        <li><a href="#">Teacher Guides</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Partnerships</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ChemEdu+ Chemistry Education Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactive functionality examples
+        document.addEventListener('DOMContentLoaded', function() {
+            // Element click effects
+            const elements = document.querySelectorAll('.element');
+            elements.forEach(element => {
+                element.addEventListener('click', function() {
+                    const symbol = this.querySelector('.symbol').textContent;
+                    alert(`You clicked on element: ${symbol}\nFull functionality would be implemented in the complete version`);
+                });
+            });
+            
+            // Lab button interaction
+            const labButton = document.querySelector('.lab-action .btn');
+            labButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Virtual lab launching...\nThe complete version would provide full experiment simulation functionality');
+            });
+            
+            // Learning path step interaction
+            const steps = document.querySelectorAll('.step');
+            steps.forEach(step => {
+                step.addEventListener('click', function() {
+                    const stepNumber = this.querySelector('.step-number').textContent;
+                    alert(`Learning Path Step ${stepNumber}\nThis would navigate to the corresponding section in the complete version`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
